@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://bauv5egi5afv4"]
+
+[ext_resource type="Script" path="res://kernel.gd" id="1_1a4ig"]
+[ext_resource type="Texture2D" uid="uid://ciejo07i1jh5u" path="res://Sprites/corn_throw_animation__corn_alone.png" id="2_10ke5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6kkp"]
+atlas = ExtResource("2_10ke5")
+region = Rect2(477, 50, 53, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2blll"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6kkp")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dwc4"]
+radius = 23.0
+
+[node name="Kernel" type="Area2D"]
+collision_layer = 32
+collision_mask = 3
+script = ExtResource("1_1a4ig")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2blll")
+animation = &"spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_7dwc4")

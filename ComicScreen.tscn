@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2mcma8llf6ru"]
+
+[ext_resource type="Script" path="res://ComicScreen.gd" id="1_5k8st"]
+[ext_resource type="Texture2D" uid="uid://c3q5kf48c3ch1" path="res://Sprites/Game_Page_one_and_Two.png" id="1_ctfce"]
+[ext_resource type="Texture2D" uid="uid://y1ahmo8ibku4" path="res://Sprites/Game_Page_three.png" id="2_lce54"]
+
+[node name="ComicScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1032.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+script = ExtResource("1_5k8st")
+
+[node name="Page1" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 255.0
+offset_right = 886.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ctfce")
+
+[node name="Page2" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1288.0
+offset_top = 2.0
+offset_right = 1932.0
+offset_bottom = 649.0
+texture = ExtResource("2_lce54")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2053.0
+offset_top = 585.0
+offset_right = 2102.0
+offset_bottom = 616.0
+text = "NEXT"

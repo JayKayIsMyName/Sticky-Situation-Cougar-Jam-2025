@@ -1,0 +1,156 @@
+[gd_scene load_steps=19 format=3 uid="uid://q6o8kfwepgnk"]
+
+[ext_resource type="Script" path="res://sushi_roll.gd" id="1_0tjrw"]
+[ext_resource type="Texture2D" uid="uid://cbtrwdnem785h" path="res://Sprites/sushi_walk_animation.png" id="1_m8xol"]
+[ext_resource type="Texture2D" uid="uid://bsyvyvsegwmcj" path="res://Sprites/Sushi_leg_and_roll_move_animation.png" id="2_qfg7n"]
+[ext_resource type="Script" path="res://hurtbox.gd" id="4_d1jje"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km42m"]
+atlas = ExtResource("1_m8xol")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tg0w"]
+atlas = ExtResource("2_qfg7n")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pmye"]
+atlas = ExtResource("2_qfg7n")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic6fa"]
+atlas = ExtResource("2_qfg7n")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50mui"]
+atlas = ExtResource("2_qfg7n")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kirpq"]
+atlas = ExtResource("1_m8xol")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nic7a"]
+atlas = ExtResource("2_qfg7n")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_037ka"]
+atlas = ExtResource("2_qfg7n")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdgpi"]
+atlas = ExtResource("1_m8xol")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_typay"]
+atlas = ExtResource("1_m8xol")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6nswk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km42m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tg0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4pmye")
+}],
+"loop": false,
+"name": &"retract",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic6fa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50mui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kirpq")
+}],
+"loop": false,
+"name": &"return",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nic7a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_037ka")
+}],
+"loop": true,
+"name": &"roll",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdgpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_typay")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qbhf0"]
+radius = 81.0
+height = 164.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p4lkx"]
+radius = 81.0
+height = 162.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_575hv"]
+radius = 81.0
+height = 162.0
+
+[node name="SushiRoll" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 17
+script = ExtResource("1_0tjrw")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_6nswk")
+animation = &"retract"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 21)
+shape = SubResource("CapsuleShape2D_qbhf0")
+
+[node name="LedgeDetector" type="RayCast2D" parent="."]
+target_position = Vector2(-110, 110)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+script = ExtResource("4_d1jje")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 21)
+shape = SubResource("CapsuleShape2D_p4lkx")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(0, 21)
+shape = SubResource("CapsuleShape2D_575hv")
+
+[node name="RollTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="animation_changed" from="Sprite2D" to="." method="_on_sprite_2d_animation_changed"]
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_animation_finished"]
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_sprite_2d_animation_finished"]
+[connection signal="animation_looped" from="Sprite2D" to="." method="_on_sprite_2d_animation_looped"]
+[connection signal="timeout" from="RollTimer" to="." method="_on_roll_timer_timeout"]

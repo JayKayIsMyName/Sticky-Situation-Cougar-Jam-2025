@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cyhqchjul6gp6"]
+[gd_scene load_steps=8 format=3 uid="uid://cyhqchjul6gp6"]
 
 [ext_resource type="Texture2D" uid="uid://drnrnrdmjc5y2" path="res://icon.svg" id="1_gd4dk"]
 [ext_resource type="PackedScene" uid="uid://blhgh72hs61w6" path="res://rick.tscn" id="2_w5a0m"]
+[ext_resource type="PackedScene" uid="uid://daajhxg0jwndr" path="res://corn_cob.tscn" id="3_2jta6"]
 [ext_resource type="PackedScene" uid="uid://c6s3wehnnokoe" path="res://marshmellow.tscn" id="3_l2ihi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xj4x1"]
@@ -14,9 +15,10 @@ size = Vector2(50, 548)
 size = Vector2(50, 548)
 
 [node name="PrototypeLevel" type="Node2D"]
-position = Vector2(576, 598)
 
 [node name="Floor" type="StaticBody2D" parent="."]
+light_mask = 18
+z_index = 15
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor"]
 scale = Vector2(8.98438, 0.78125)
@@ -26,9 +28,12 @@ texture = ExtResource("1_gd4dk")
 shape = SubResource("RectangleShape2D_xj4x1")
 
 [node name="Rick" parent="." instance=ExtResource("2_w5a0m")]
-position = Vector2(-424, -86)
+z_index = 8
+position = Vector2(-345, -308)
+scale = Vector2(0.35, 0.35)
 
 [node name="Left Wall" type="StaticBody2D" parent="."]
+z_index = 10
 position = Vector2(-551, -324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left Wall"]
@@ -40,6 +45,7 @@ scale = Vector2(0.390625, 4.28125)
 texture = ExtResource("1_gd4dk")
 
 [node name="Right Wall" type="StaticBody2D" parent="."]
+z_index = 10
 position = Vector2(551, -324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Right Wall"]
@@ -50,14 +56,12 @@ modulate = Color(0, 0, 0, 1)
 scale = Vector2(0.390625, 4.28125)
 texture = ExtResource("1_gd4dk")
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -274)
+
+[node name="CornCob" parent="." instance=ExtResource("3_2jta6")]
+position = Vector2(123, -476)
+scale = Vector2(0.65, 0.65)
+
 [node name="Marshmallow" parent="." instance=ExtResource("3_l2ihi")]
-position = Vector2(-15, -69)
-scale = Vector2(0.3, 0.3)
-
-[node name="Marshmallow2" parent="." instance=ExtResource("3_l2ihi")]
-position = Vector2(49, -69)
-scale = Vector2(0.3, 0.3)
-
-[node name="Marshmallow3" parent="." instance=ExtResource("3_l2ihi")]
-position = Vector2(248, -70)
-scale = Vector2(0.3, 0.3)
+position = Vector2(-70, -155)

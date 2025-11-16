@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://njhmavubkvtx"]
+
+[ext_resource type="Texture2D" uid="uid://6mbsyr3rqrb" path="res://Sprites/title_screen.png" id="1_r5ae8"]
+[ext_resource type="Script" path="res://TitleScreen.gd" id="1_t3kt5"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t3kt5")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 647.0
+texture = ExtResource("1_r5ae8")
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 511.0
+offset_top = 515.0
+offset_right = 743.0
+offset_bottom = 584.0
+
+[node name="CloseButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 718.0
+offset_top = 585.0
+offset_right = 918.0
+offset_bottom = 645.0

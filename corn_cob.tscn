@@ -1,0 +1,155 @@
+[gd_scene load_steps=18 format=3 uid="uid://daajhxg0jwndr"]
+
+[ext_resource type="Script" path="res://corn_cob.gd" id="1_bh5px"]
+[ext_resource type="Texture2D" uid="uid://8metypvl5r7q" path="res://Sprites/Corn_Idle__walk.png" id="1_fmeoo"]
+[ext_resource type="Texture2D" uid="uid://ciejo07i1jh5u" path="res://Sprites/corn_throw_animation__corn_alone.png" id="2_qxgk3"]
+[ext_resource type="Script" path="res://hurtbox.gd" id="3_w6suu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aon4q"]
+atlas = ExtResource("1_fmeoo")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwhcs"]
+atlas = ExtResource("2_qxgk3")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qql80"]
+atlas = ExtResource("2_qxgk3")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rm40"]
+atlas = ExtResource("2_qxgk3")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pbhd"]
+atlas = ExtResource("2_qxgk3")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cy0wm"]
+atlas = ExtResource("1_fmeoo")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rfvm"]
+atlas = ExtResource("1_fmeoo")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tabyj"]
+atlas = ExtResource("1_fmeoo")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wft86"]
+atlas = ExtResource("1_fmeoo")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_syhjx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aon4q")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwhcs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qql80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rm40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pbhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rm40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pbhd")
+}],
+"loop": false,
+"name": &"throw",
+"speed": 1.75
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cy0wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rfvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tabyj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wft86")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3s380"]
+size = Vector2(159, 140)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0ahd2"]
+radius = 45.0
+height = 142.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hmlct"]
+radius = 51.0
+height = 148.0
+
+[node name="CornCob" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 17
+script = ExtResource("1_bh5px")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_syhjx")
+animation = &"throw"
+frame_progress = 0.590883
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.5, 23)
+shape = SubResource("RectangleShape2D_3s380")
+
+[node name="LedgeDetector" type="RayCast2D" parent="."]
+position = Vector2(-5, 0)
+target_position = Vector2(-110, 110)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+monitoring = false
+script = ExtResource("3_w6suu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(-9, 25)
+shape = SubResource("CapsuleShape2D_0ahd2")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+position = Vector2(-8, 26)
+shape = SubResource("CapsuleShape2D_hmlct")
+
+[node name="KernelTimer" type="Timer" parent="."]
+wait_time = 1.333
+one_shot = true
+
+[node name="ThrowTimer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_animation_finished"]
+[connection signal="animation_finished" from="Sprite2D" to="Hurtbox" method="_on_animation_finished"]
+[connection signal="body_entered" from="AttackArea" to="Hurtbox" method="_on_attack_area_body_entered"]
+[connection signal="timeout" from="KernelTimer" to="." method="_on_kernel_timer_timeout"]
+[connection signal="timeout" from="ThrowTimer" to="." method="_on_throw_timer_timeout"]
