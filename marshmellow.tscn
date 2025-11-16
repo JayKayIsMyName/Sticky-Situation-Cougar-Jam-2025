@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://c6s3wehnnokoe"]
+
+[ext_resource type="Script" path="res://marshmellow.gd" id="1_ufj2s"]
+[ext_resource type="Texture2D" uid="uid://drnrnrdmjc5y2" path="res://icon.svg" id="2_1pina"]
+[ext_resource type="Script" path="res://hurtbox.gd" id="3_81jc4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwn2x"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2flm2"]
+size = Vector2(128, 128)
+
+[node name="Marshmallow" type="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
+collision_layer = 16
+script = ExtResource("1_ufj2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1pina")
+
+[node name="eyeproto" type="Sprite2D" parent="Sprite2D"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(41.6, -24.8889)
+scale = Vector2(0.225, 0.111111)
+texture = ExtResource("2_1pina")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lwn2x")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+script = ExtResource("3_81jc4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_2flm2")
